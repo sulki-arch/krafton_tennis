@@ -1863,7 +1863,7 @@ function showApp(){
   // 공지 글쓰기: 관리자/매니저만
   if(CU && (CU.role==='admin'||CU.role==='manager')){
     const btnN = document.getElementById('btnAddNotice');
-    if(btnN) btnN.style.display='block';
+    if(btnN) btnN.style.display='inline-block';
   }
   // 하단 탭 바 표시
   const botNavEl = document.getElementById('botNav');
@@ -5698,10 +5698,9 @@ if('serviceWorker' in navigator){
 
 <!-- 공지사항 화면 -->
 <div id="noticeScreen" style="display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:#f7f8fc;overflow-y:auto;z-index:110;padding-bottom:calc(80px + env(safe-area-inset-bottom));box-sizing:border-box">
-  <div style="background:#1c986d;padding-top:env(safe-area-inset-top);padding-bottom:4px"><div style="margin:0;background:#1c986d;border-radius:0;height:38px;display:flex;align-items:center;padding:0 18px;gap:4px"><span style="font-size:18px;font-weight:700;color:#fff">KTC 공지사항</span><span style="font-size:12px;font-weight:400;color:#fff"> : 공지사항은 꼭 확인해주세요 !</span></div></div>
-    <button id="btnAddNotice" onclick="openAddPost('notice')" style="display:none;font-size:13px;background:#1A9B6E;color:#fff;border:none;border-radius:8px;padding:6px 14px;cursor:pointer">+ 글쓰기</button>
+  <div style="background:#1c986d;padding-top:env(safe-area-inset-top);padding-bottom:4px"><div style="margin:0;background:#1c986d;border-radius:0;height:38px;display:flex;align-items:center;padding:0 18px;gap:4px"><span style="font-size:18px;font-weight:700;color:#fff">KTC 공지사항</span><span style="font-size:12px;font-weight:400;color:#fff"> : 공지사항은 꼭 확인해주세요 !</span><button id="btnAddNotice" onclick="openAddPost('notice')" style="display:none;margin-left:auto;flex-shrink:0;font-size:13px;font-weight:600;background:#fff;color:#1c986d;border:none;border-radius:8px;padding:6px 12px;cursor:pointer">+ 글쓰기</button></div></div>
   </div>
-  <div id="noticeList" style="display:flex;flex-direction:column;gap:8px"></div>
+  <div id="noticeList" style="display:flex;flex-direction:column;gap:8px;padding:12px 16px"></div>
 </div>
 
 <!-- 자유게시판 화면 -->
