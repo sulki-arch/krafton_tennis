@@ -1,0 +1,26 @@
+name: 주간 일정 Slack 요약
+
+on:
+  schedule:
+    - cron: '0 2 * * 1'   # 매주 월요일 11:00 KST (= 02:00 UTC)
+  workflow_dispatch:       # 수동 실행 (Actions 탭에서 Run workflow)
+    inputs:
+      channel:
+        description: '받는 곳 override (채널 ID 또는 멤버 ID, 비우면 기본 채널)'
+        required: false
+        default: ''
+
+jobs:
+  summary:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: 주간 요약 전송
+        run: node scripts/weekly-summary.js
+        env:
+          SLACK_BOT_TOKEN: ${{ secrets.SLACK_BOT_TOKEN }}
+          SLACK_CHANNEL: ${{ inputs.channel || secrets.SLACK_CHANNEL }}
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
