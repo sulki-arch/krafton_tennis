@@ -1,5 +1,5 @@
-// 크래프톤 테니스 동호회 캘린더 - Service Worker (v7)
-const CACHE = 'krafton-tennis-v7';
+// 크래프톤 테니스 동호회 캘린더 - Service Worker (v8)
+const CACHE = 'krafton-tennis-v8';
 const STATIC = [
   '/krafton_tennis/',
   '/krafton_tennis/index.html',

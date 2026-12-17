@@ -1266,7 +1266,7 @@ let splashPhoto=null; // temp storage during splash edit
 const FIREBASE_DB_URL = 'https://krafton-tennis-default-rtdb.asia-southeast1.firebasedatabase.app';
 const FIREBASE_STORAGE_BUCKET = 'krafton-tennis.appspot.com';
 const VAPID_KEY = 'BEkmiPVVrCAO6JhiSxHUuN5pbzqmZ3GQyfoUogxXGnDdBVNxDRNQXwSxa6YjtSuWzdkynzraqDxq114TyXPzxNo';
-const SLACK_WEBHOOK = 'https://hooks.slack.com/services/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';
+const SLACK_WEBHOOK = ''; // 새 일정 알림은 GitHub Actions(scripts/new-events-notify.js)가 10분 단위로 묶어서 발송
 
 let _db = null, _storage = null, _messaging = null;
 (function(){

@@ -1,0 +1,30 @@
+name: 새 일정 Slack 알림
+
+on:
+  schedule:
+    - cron: '*/10 * * * *'   # 10분마다 (GitHub 사정으로 몇 분 지연될 수 있음)
+  workflow_dispatch:
+    inputs:
+      channel:
+        description: '테스트용: 받는 곳 override (멤버 ID 또는 채널 ID). 입력하면 최근 3건을 보내고 기록은 바꾸지 않음'
+        required: false
+        default: ''
+
+concurrency:
+  group: new-events-notify
+  cancel-in-progress: false
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: 새 일정 알림
+        run: node scripts/new-events-notify.js
+        env:
+          SLACK_BOT_TOKEN: ${{ secrets.SLACK_BOT_TOKEN }}
+          SLACK_CHANNEL: ${{ inputs.channel || secrets.SLACK_CHANNEL }}
+          TEST: ${{ inputs.channel != '' && '1' || '0' }}
